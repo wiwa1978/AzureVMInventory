@@ -147,7 +147,8 @@ For very new VM sizes, both may fail. Check the log file for details.
 ### Memory metrics are empty
 
 Memory utilization requires:
-- A Log Analytics workspace configured with the `-w` and `-r` options
+- A Log Analytics workspace configured with the `-w` option
+- If the workspace is in a different resource group than the VMs, specify it with `-r`; otherwise the script uses the VM resource group (specified by `-g`) as the workspace resource group. If neither `-r` nor `-g` is provided, the workspace lookup is skipped and memory utilization is left blank
 - VMs must have the Azure Monitor Agent or VM Insights enabled
 - Data must exist in either `InsightsMetrics` or `Perf` tables
 
