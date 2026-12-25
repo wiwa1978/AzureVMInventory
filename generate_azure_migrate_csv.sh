@@ -23,7 +23,7 @@ usage() {
   echo "  $0 -s 12345678-1234-1234-1234-123456789abc"
   echo "  $0 -s 12345678-1234-1234-1234-123456789abc -g my-resource-group"
   echo "  $0 -s 12345678-1234-1234-1234-123456789abc -g my-rg -w my-log-analytics -r my-la-rg"
-  exit 1
+  exit "${1:-1}"
 }
 
 # --- Default values ---
@@ -45,7 +45,7 @@ while getopts "s:g:w:r:o:l:a:h" opt; do
     o) OUTPUT_CSV="$OPTARG" ;;
     l) LOOKBACK_HOURS="$OPTARG" ;;
     a) AGG="$OPTARG" ;;
-    h) usage ;;
+    h) usage 0 ;;
     *) usage ;;
   esac
 done
